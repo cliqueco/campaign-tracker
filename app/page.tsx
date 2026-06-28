@@ -4,6 +4,7 @@ import { loadVideos, loadClients, saveVideos } from "@/lib/store"
 import { generateSeedVideos } from "@/lib/seed"
 import { VideoEntry, Client } from "@/lib/types"
 import { MetricCard } from "@/components/MetricCard"
+import { SyncButton } from "@/components/SyncButton"
 import { fmt, money, sumField } from "@/lib/utils"
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
@@ -80,24 +81,27 @@ export default function Dashboard() {
   return (
     <div style={{ maxWidth: 960 }}>
       {/* Header */}
-      <div className="anim-1" style={{ marginBottom: 36 }}>
-        <h1
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "38px",
-            fontWeight: 400,
-            fontStyle: "italic",
-            color: "#ede9e0",
-            lineHeight: 1,
-            letterSpacing: "-0.01em",
-            marginBottom: 6,
-          }}
-        >
-          Dashboard
-        </h1>
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: "10px", letterSpacing: "0.1em", color: "#4a4642", textTransform: "uppercase" }}>
-          All campaigns · All time
-        </p>
+      <div className="anim-1" style={{ marginBottom: 36, display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+        <div>
+          <h1
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "38px",
+              fontWeight: 400,
+              fontStyle: "italic",
+              color: "#ede9e0",
+              lineHeight: 1,
+              letterSpacing: "-0.01em",
+              marginBottom: 6,
+            }}
+          >
+            Dashboard
+          </h1>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "10px", letterSpacing: "0.1em", color: "#4a4642", textTransform: "uppercase" }}>
+            All campaigns · All time
+          </p>
+        </div>
+        <SyncButton onSync={(updated) => setVideos(updated)} />
       </div>
 
       {/* KPI row */}

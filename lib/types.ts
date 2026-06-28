@@ -15,6 +15,7 @@ export type Client = {
 
 export type VideoEntry = {
   id: string
+  sourceId?: string  // TikTok video_id — used for TokPortal upsert deduplication
   clientId: string
   title: string
   date: string // ISO date
